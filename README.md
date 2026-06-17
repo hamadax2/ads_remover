@@ -34,18 +34,18 @@ Installation
 
 Clone the repository:
 
-git clone https://github.com/yourusername/regex-apk-patcher.git
-cd regex-apk-patcher
+git clone https://github.com/hamadax2/ads_remover.git
+cd ads_remover
 
 Usage
 
 Basic Usage
 
-python regex_patch.py app.apk
+python ads_remover.py apk
 
 Custom Regex File
 
-python regex_patch.py app.apk --regex-file my_patches.txt
+python ads_remover.py apk --regex-file my_patches.txt
 
 Regex File Format
 
