@@ -1,0 +1,95 @@
+#remove ads
+
+search: 
+(\.method\s(public|private|static)\s\b(?!\babstract|native\b)(.*)?(loadAd|renderAd|Ad(Clicked|Dismissed|Shown))\(.*\)V\n\s+\.registers \d+)[\s\S]*?(?:return-void|[\s\S]*?throw.*)?(?:\s+\.end method)
+replace: 
+$1\nreturn-void\n.end method
+
+search: 
+(\.method\s(public|private|static)\s\b(?!\babstract|native\b)(.*)?loadAd\(.*\)Z)
+replace: 
+$1\nconst/4 v0, 0x0\nreturn v0
+
+search: 
+(invoke.*gms.*\>(loadUrl|loadDataWithBaseURL|requestInterstitialAd|showInterstitial|showVideo|showAd|loadData|onAdClicked|onAdLoaded|isLoading|loadAds|AdLoader|AdRequest|AdListener|AdView).*V)|(((invoke.*/ads/.*>((load|show)(Ad(s)?)?)\(.*\)V)|(invoke.*loadAd\(.*\)[VZ])))
+replace: 
+#$0
+
+search: 
+\"(http.*|//.*)(61\.145\.124\.238|\-ads\.|\.ad\.|\.ads\.|\.analytics\.localytics\.com|\.mobfox\.com|\.mp\.mydas\.mobi|\.plus1\.wapstart\.ru|\.scorecardresearch\.com|\.startappservice\.com|\/ad\.|\/ads|ad\-mail|ad\.*\_logging|ad\.api\.kaffnet\.com|adc3\-launch|adcolony|adinformation|adkmob|admax|admob|admost|adsafeprotected|adservice|adtag|advert|adwhirl|adz\.wattpad\.com|alta\.eqmob\.com|amazon\-*ads|amazon\.*ads|amobee|analytics|applovin|applvn|appnext|appodeal|appsdt|appsflyer|burstly|cauly|cloudfront|com\.google\.android\.gms\.ads\.identifier\.service\.START|crashlytics|crispwireless|doubleclick|dsp\.batmobil\.net|duapps|dummy|flurry|gad|getads|google\.com\/dfp|googleAds|googleads|googleapis\.*\.ad\-*|googlesyndication|googletagmanager|greystripe|gstatic|inmobi|inneractive|jumptag|live\.chartboost\.com|madnet|millennialmedia|moatads|mopub|native\_ads|pagead|pubnative|smaato|supersonicads|tapas|tapjoy|unityads|vungle|zucks).*\"
+replace: 
+"U Can't See Me"
+
+search: 
+ca-app-pub-\d{16}/\d{10}
+replace: 
+ca-app-pub-0000000000000000/0000000000
+
+search: 
+(invoke-.*\{.*\}, L.*;->(loadAd|requestNativeAd|showInterstitial|\b(?:fetchad)\b|fetchads|onadloaded|requestInterstitialAd|showAd|loadAds|AdRequest|requestBannerAd|loadNextAd|createInterstitialAd|setNativeAd|loadBannerAd|loadNativeAd|loadRewardedAd|loadRewardedInterstitialAd|loadAds|loadAdViewAd|showInterstitialAd|shownativead|showbannerad|showvideoad|onAdFailedToLoad|AdListener|displayAdEventLoaded|failedToReceiveAd|failedToReceiveAdV2|fetchAdWithLocation|loadAdFromNetwork|loadAdFromUb|loadAdInternal|loadAdvertisement|loadAppOpenAd|loadInterscrollerAd|loadInterstitialAd|loadNativeAdForBidding|loadNextAdForAdToken|loadNextAdForZoneId|loadRewardedVideo|loadRewardedVideoForDemandOnly|loadSmartBanner|onAdClicked|onAdClosed|onAdCollapsed|onAdDisplayed|onAdDisplayFailed|onAdDismissedFullScreenContent|onAdFailed|onAdFailedToShow|onAdFailedToShowFullScreenContent|onAdHidden|onAdImpression|onAdLeftApplication|onAdOpen|onAdOpened|onAdRewarded|onAdRevenuePaid|onAdRequestStarted|onAdShowedFullScreenContent|onAppOpenAdLoadFailed|onInterstitialAdLoaded|onInterstitialAdLoadFailed|onInterstitialAdRewarded|onNativeAdClicked|onNativeAdLoaded|onNativeAdLoadFailed|onNativeAdShown|onRewardedAdClosed|onRewardedAdDisplayFailed|onRewardedAdFailedToLoad|onRewardedAdFailedToShow|onRewardedAdLoaded|onRewardedAdOpened|onRewardedVideoAdClicked|onRewardedVideoAdClosed|onRewardedVideoAdEnded|onRewardedVideoAdFailedToLoad|onRewardedVideoAdLoaded|onRewardedVideoAdOpened|onRewardedVideoAdRewarded|onRewardedVideoAdShowFailed|onRewardedVideoAdStarted|onUnifiedNativeAdLoaded|onUserEarnedReward|reportAdClicked|reportAdImpression|resumeBanner|setAdListener|setRewardedVideoAdListener|showBannerAndNative|showHideAds|showNativeInterstitial|showOfferwall|showRewardedVideo|showRewardedVideoAd|startAdSession|unsetNativeAd|vpaidAdImpression|vpaidAdInteraction|vpaidAdLoaded).*$(\s*move-result-object.*)?|invoke-.* \{.*\}, Lcom.*;->(requestInterstitialAd(.*)V|loadAds(.*)V|loadAd.*(\s*move-result-object.*)?|requestBannerAd(.*)V)|invoke-.* \{.*\}, (Lcom/facebook.*;->show(.*)(\s+move-result.*)?))
+replace: 
+nop
+
+search: 
+(\.method.*\b(loadAd|requestNativeAd|showInterstitial|fetchad|fetchads|onadloaded|requestInterstitialAd|showAd|loadAds|AdRequest|requestBannerAd|loadNextAd|createInterstitialAd|setNativeAd|loadBannerAd|loadNativeAd|loadRewardedAd|loadRewardedInterstitialAd|loadAds|loadAdViewAd|showInterstitialAd|shownativead|showbannerad|showvideoad|onAdFailedToLoad|AdListener|displayAdEventLoaded|failedToReceiveAd|failedToReceiveAdV2|fetchAdWithLocation|loadAdFromNetwork|loadAdFromUb|loadAdInternal|loadAdvertisement|loadAppOpenAd|loadInterscrollerAd|loadInterstitialAd|loadNativeAdForBidding|loadNextAdForAdToken|loadNextAdForZoneId|loadRewardedVideo|loadRewardedVideoForDemandOnly|loadSmartBanner|onAdClicked|onAdClosed|onAdCollapsed|onAdDisplayed|onAdDisplayFailed|onAdDismissedFullScreenContent|onAdFailed|onAdFailedToShow|onAdFailedToShowFullScreenContent|onAdHidden|onAdImpression|onAdLeftApplication|onAdOpen|onAdOpened|onAdRewarded|onAdRevenuePaid|onAdRequestStarted|onAdShowedFullScreenContent|onAppOpenAdLoadFailed|onInterstitialAdLoaded|onInterstitialAdLoadFailed|onInterstitialAdRewarded|onNativeAdClicked|onNativeAdLoaded|onNativeAdLoadFailed|onNativeAdShown|onRewardedAdClosed|onRewardedAdDisplayFailed|onRewardedAdFailedToLoad|onRewardedAdFailedToShow|onRewardedAdLoaded|onRewardedAdOpened|onRewardedVideoAdClicked|onRewardedVideoAdClosed|onRewardedVideoAdEnded|onRewardedVideoAdFailedToLoad|onRewardedVideoAdLoaded|onRewardedVideoAdOpened|onRewardedVideoAdRewarded|onRewardedVideoAdShowFailed|onRewardedVideoAdStarted|onUnifiedNativeAdLoaded|onUserEarnedReward|reportAdClicked|reportAdImpression|resumeBanner|setAdListener|setRewardedVideoAdListener|showBannerAndNative|showHideAds|showNativeInterstitial|showOfferwall|showRewardedVideo|showRewardedVideoAd|startAdSession|unsetNativeAd|vpaidAdImpression|vpaidAdInteraction|vpaidAdLoaded)\b\(.*\)V\n    .registers \d+)[\s\S]*?\.end method
+replace: 
+#
+
+search: 
+(\.method protected final onCreate\(Landroid\/os\/Bundle;\)V[\s|\S]*?iput-object.*AdActivity.*[\s|\S]*?)if-(?:nez|eqz).*, :cond_(.*)
+replace: 
+$1goto :cond_$2
+
+search: 
+(invoke(?!.*(close|Destroy|Dismiss|Disabl|error|player|remov|expir|fail|hide|skip|stop)).*/(adcolony|admob|ads|adsdk|aerserv|appbrain|applovin|appodeal|appodealx|appsflyer|bytedance/sdk/openadsdk|chartboost|flurry|fyber|hyprmx|inmobi|ironsource|mbrg|mbridge|mintegral|moat|mobfox|mobilefuse|mopub|my/target|ogury|Omid|onesignal|presage|smaato|smartadserver|snap/adkit|snap/appadskit|startapp|taboola|tapjoy|tappx|vungle)/.*>(.*(load|show).*)\(.*\)V)
+replace: 
+nop
+
+search: 
+(invoke(?!.*(close|Destroy|Dismiss|Disabl|error|player|remov|expir|fail|hide|skip|stop)).*/(adcolony|admob|ads|adsdk|aerserv|appbrain|applovin|appodeal|appodealx|appsflyer|bytedance/sdk/openadsdk|chartboost|flurry|fyber|hyprmx|inmobi|ironsource|mbrg|mbridge|mintegral|moat|mobfox|mobilefuse|mopub|my/target|ogury|Omid|onesignal|presage|smaato|smartadserver|snap/adkit|snap/appadskit|startapp|taboola|tapjoy|tappx|vungle)/.*>(.*(load|show).*)\(.*\)Z\n\n\s{4})move-result\s([pv]\d+)
+replace: 
+const/4 $6, 0x0
+
+search: 
+"(http.*|//.*)(61\.145\.124\.238|/2mdn\.net|-ads\.|\.5rocks\.io|\.ad\.|\.adadapted|\.admitad\.|\.admost\.|\.ads\.|\.aerserv\.|\.airpush\.|\.batmobil\.|\.chartboost\.|\.cloudmobi\.|\.conviva\.|\.dov-e\.com|\.fyber\.|\.mng-ads\|\.mydas\.|\.predic\.|\.talkingdata\.|\.tapdaq\.|\.tele\.fm|\.unity3d\.|\.unity\.|\.wapstart\.|\.xdrig\.|\.zapr\.|\/ad\.|\/ads|a4\.tl|accengage|ad4push|ad4screen|ad-mail|ad\..*_logging|ad\.api\.kaffnet\.|ad\.cauly\.co\.|adbuddiz|adc3-launch|adcolony|adfurikun|adincube|adinformation|adkmob|admax\.|admixer|admob|admost|ads\.mdotm\.|adsafeprotected|adservice|adsmogo|adsrvr|adswizz|adtag|adtech\.de|advert|adwhirl|adz\.wattpad\.|alimama\.|alta\.eqmob\.|amazon-.*ads|amazon\..*ads|amobee|analytics|anvato|appboy|appbrain|applovin|applvn|appmetrica|appnext|appodeal|appsdt|appsflyer|apsalar|avocarrot|axonix|banners-slb\.mobile\.yandex\.net|banners\.mobile\.yandex\.net|brightcove\.|burstly|cauly|cloudfront|cmcm\.|com\.google\.android\.gms\.ads\.identifier\.service\.START|comscore|contextual\.media\.net|crashlytics|crispwireless|criteo\.|dmtry\.|doubleclick|duapps|dummy|flurry|fwmrm|gad|getads|gimbal|glispa|google\.com\/dfp|googleAds|googleads|googleapis\..*\.ad-.*|googlesyndication|googletagmanager|greystripe|gstatic|heyzap|hyprmx|iasds01|inmobi|inneractive|instreamatic|integralads|jumptag|jwpcdn|jwpltx|jwpsrv|kochava|localytics|madnet|mapbox|mc\.yandex\.ru|media\.net|metrics\.|millennialmedia|mixpanel|mng-ads\.com|moat\.|moatads|mobclix|mobfox|mobpowertech|moodpresence|mopub|native_ads|nativex\.|nexage\.|ooyala|openx\.|pagead|pingstart|prebid|presage\.io|pubmatic|pubnative|rayjump|saspreview|scorecardresearch|smaato|smartadserver|sponsorpay|startappservice|startup\.mobile\.yandex\.net|statistics\.videofarm\.daum\.net|supersonicads|taboola|tapas|tapjoy|tapylitics|target\.my\.com|teads\.|umeng|unityads|vungle|zucks).*"
+replace: 
+"127.0.0.1"
+
+search: 
+(invoke(?!.*(close|Destroy|Dismiss|Disabl|error|player|remov|expir|fail|hide|skip|stop)).*/(adcolony|admob|ads|adsdk|aerserv|appbrain|applovin|appodeal|appodealx|appsflyer|bytedance/sdk/openadsdk|chartboost|flurry|fyber|hyprmx|inmobi|ironsource|mbrg|mbridge|mintegral|moat|mobfox|mobilefuse|mopub|my/target|ogury|Omid|onesignal|presage|smaato|smartadserver|snap/adkit|snap/appadskit|startapp|taboola|tapjoy|tappx|vungle)/.*>((.*(Banner|initAd|Interstitial|load|Native|onAd|Rewarded|show|(fetch|refresh|render|request|video)Ad).*))\(.*\)V)
+replace: 
+nop
+
+search: 
+(invoke(?!.*(close|Destroy|Dismiss|Disabl|error|player|remov|expir|fail|hide|skip|stop)).*/(adcolony|admob|ads|adsdk|aerserv|appbrain|applovin|appodeal|appodealx|appsflyer|bytedance/sdk/openadsdk|chartboost|flurry|fyber|hyprmx|inmobi|ironsource|mbrg|mbridge|mintegral|moat|mobfox|mobilefuse|mopub|my/target|ogury|Omid|onesignal|presage|smaato|smartadserver|snap/adkit|snap/appadskit|startapp|taboola|tapjoy|tappx|vungle)/.*>((.*(Banner|initAd|Interstitial|load|Native|(can|get|has|is|was)Ad|Rewarded|show|(fetch|refresh|render|request|video)Ad).*))\(.*\)Z\n\n\s{4})move-result\s([pv]\d+)
+replace: 
+const/4 $9, 0x0
+
+search: 
+"(http.*|//.*)(61\.145\.124\.238|/2mdn\.net|-ads\.|\.5rocks\.io|\.ad\.|\.adadapted|\.admitad\.|\.admost\.|\.ads\.|\.aerserv\.|\.airpush\.|\.batmobil\.|\.chartboost\.|\.cloudmobi\.|\.conviva\.|\.dov-e\.com|\.fyber\.|\.mng-ads\|\.mydas\.|\.predic\.|\.talkingdata\.|\.tapdaq\.|\.tele\.fm|\.unity3d\.|\.unity\.|\.wapstart\.|\.xdrig\.|\.zapr\.|\/ad\.|\/ads|a4\.tl|accengage|ad4push|ad4screen|ad-mail|ad\..*_logging|ad\.api\.kaffnet\.|ad\.cauly\.co\.|adbuddiz|adc3-launch|adcolony|adfurikun|adincube|adinformation|adkmob|admax\.|admixer|admob|admost|ads\.mdotm\.|adsafeprotected|adservice|adsmogo|adsrvr|adswizz|adtag|adtech\.de|advert|adwhirl|adz\.wattpad\.|alimama\.|alta\.eqmob\.|amazon-.*ads|amazon\..*ads|amobee|analytics|anvato|appboy|appbrain|applovin|applvn|appmetrica|appnext|appodeal|appsdt|appsflyer|apsalar|avocarrot|axonix|banners-slb\.mobile\.yandex\.net|banners\.mobile\.yandex\.net|brightcove\.|burstly|cauly|cloudfront|cmcm\.|com\.google\.android\.gms\.ads\.identifier\.service\.START|comscore|contextual\.media\.net|crashlytics|crispwireless|criteo\.|dmtry\.|doubleclick|duapps|dummy|flurry|fwmrm|gad|getads|gimbal|glispa|google\.com\/dfp|googleAds|googleads|googleapis\..*\.ad-.*|googlesyndication|googletagmanager|greystripe|gstatic|heyzap|hyprmx|iasds01|inmobi|inneractive|instreamatic|integralads|jumptag|jwpcdn|jwpltx|jwpsrv|kochava|localytics|madnet|mapbox|mc\.yandex\.ru|media\.net|metrics\.|millennialmedia|mixpanel|mng-ads\.com|moat\.|moatads|mobclix|mobfox|mobpowertech|moodpresence|mopub|native_ads|nativex\.|nexage\.|ooyala|openx\.|pagead|pingstart|prebid|presage\.io|pubmatic|pubnative|rayjump|saspreview|scorecardresearch|smaato|smartadserver|sponsorpay|startappservice|startup\.mobile\.yandex\.net|statistics\.videofarm\.daum\.net|supersonicads|taboola|tapas|tapjoy|tapylitics|target\.my\.com|teads\.|umeng|unityads|vungle|zucks).*"
+replace: 
+"127.0.0.1"
+
+search: 
+(invoke(?!.*(close|Deactiv|Destroy|Dismiss|Disabl|error|player|remov|expir|fail|hide|skip|stop|Throw)).*/(adcolony|admob|ads|adsdk|aerserv|appbrain|applovin|appodeal|appodealx|appsflyer|bytedance/sdk/openadsdk|chartboost|flurry|fyber|hyprmx|inmobi|ironsource|mbrg|mbridge|mintegral|moat|mobfox|mobilefuse|mopub|my/target|ogury|Omid|onesignal|presage|smaato|smartadserver|snap/adkit|snap/appadskit|startapp|taboola|tapjoy|tappx|vungle)/.*>(request.*|(.*(activat|Banner|build|Event|exec|header|html|initAd|initi|JavaScript|Interstitial|load|log|MetaData|metri|Native|onAd|propert|report|response|Rewarded|show|trac|url|(fetch|refresh|render|video)Ad).*)|.*Request)\(.*\)V)
+replace: 
+nop
+
+search: 
+(invoke(?!.*(close|Deactiv|Destroy|Dismiss|Disabl|error|player|remov|expir|fail|hide|skip|stop|Throw)).*/(adcolony|admob|ads|adsdk|aerserv|appbrain|applovin|appodeal|appodealx|appsflyer|bytedance/sdk/openadsdk|chartboost|flurry|fyber|hyprmx|inmobi|ironsource|mbrg|mbridge|mintegral|moat|mobfox|mobilefuse|mopub|my/target|ogury|Omid|onesignal|presage|smaato|smartadserver|snap/adkit|snap/appadskit|startapp|taboola|tapjoy|tappx|vungle)/.*>(request.*|(.*(activat|Banner|build|Event|exec|header|html|initAd|initi|JavaScript|Interstitial|load|log|MetaData|metri|Native|(can|get|is|has|was)Ad|propert|report|response|Rewarded|show|trac|url|(fetch|refresh|render|video)Ad).*)|.*Request)\(.*\)Z\n\n\s{4})move-result\s([pv]\d+)
+replace: 
+const/4 $9, 0x0
+
+search: 
+"(http.*|//.*)(61\.145\.124\.238|/2mdn\.net|-ads\.|\.5rocks\.io|\.ad\.|\.adadapted|\.admitad\.|\.admost\.|\.ads\.|\.aerserv\.|\.airpush\.|\.batmobil\.|\.chartboost\.|\.cloudmobi\.|\.conviva\.|\.dov-e\.com|\.fyber\.|\.mng-ads\|\.mydas\.|\.predic\.|\.talkingdata\.|\.tapdaq\.|\.tele\.fm|\.unity3d\.|\.unity\.|\.wapstart\.|\.xdrig\.|\.zapr\.|\/ad\.|\/ads|a4\.tl|accengage|ad4push|ad4screen|ad-mail|ad\..*_logging|ad\.api\.kaffnet\.|ad\.cauly\.co\.|adbuddiz|adc3-launch|adcolony|adfurikun|adincube|adinformation|adkmob|admax\.|admixer|admob|admost|ads\.mdotm\.|adsafeprotected|adservice|adsmogo|adsrvr|adswizz|adtag|adtech\.de|advert|adwhirl|adz\.wattpad\.|alimama\.|alta\.eqmob\.|amazon-.*ads|amazon\..*ads|amobee|analytics|anvato|appboy|appbrain|applovin|applvn|appmetrica|appnext|appodeal|appsdt|appsflyer|apsalar|avocarrot|axonix|banners-slb\.mobile\.yandex\.net|banners\.mobile\.yandex\.net|brightcove\.|burstly|cauly|cloudfront|cmcm\.|com\.google\.android\.gms\.ads\.identifier\.service\.START|comscore|contextual\.media\.net|crashlytics|crispwireless|criteo\.|dmtry\.|doubleclick|duapps|dummy|flurry|fwmrm|gad|getads|gimbal|glispa|google\.com\/dfp|googleAds|googleads|googleapis\..*\.ad-.*|googlesyndication|googletagmanager|greystripe|gstatic|heyzap|hyprmx|iasds01|inmobi|inneractive|instreamatic|integralads|jumptag|jwpcdn|jwpltx|jwpsrv|kochava|localytics|madnet|mapbox|mc\.yandex\.ru|media\.net|metrics\.|millennialmedia|mixpanel|mng-ads\.com|moat\.|moatads|mobclix|mobfox|mobpowertech|moodpresence|mopub|native_ads|nativex\.|nexage\.|ooyala|openx\.|pagead|pingstart|prebid|presage\.io|pubmatic|pubnative|rayjump|saspreview|scorecardresearch|smaato|smartadserver|sponsorpay|startappservice|startup\.mobile\.yandex\.net|statistics\.videofarm\.daum\.net|supersonicads|taboola|tapas|tapjoy|tapylitics|target\.my\.com|teads\.|umeng|unityads|vungle|zucks).*"
+replace: 
+"127.0.0.1"
+
+#bypass license verification 
+
+search: 
+(invoke-interface \{[pv]\d{1,2}\}, Lcom/google/android/vending/licensing/Policy;->allowAccess\(\)Z\n\n(\s{4}\.line \d+\n)?\s{4})move-result ([pv]\d{1,2})
+replace: 
+$1const/4 $3, 0x1
+
+
